@@ -742,8 +742,6 @@ pub mod mail_post_inbox_by_message_id_request;
 pub use self::mail_post_inbox_by_message_id_request::MailPostInboxByMessageIdRequest;
 pub mod mail_post_inbox_by_message_id_response200;
 pub use self::mail_post_inbox_by_message_id_response200::MailPostInboxByMessageIdResponse200;
-pub mod mail_post_inbox_by_message_id_response200_message;
-pub use self::mail_post_inbox_by_message_id_response200_message::MailPostInboxByMessageIdResponse200Message;
 pub mod mail_post_mailboxes_manual_request;
 pub use self::mail_post_mailboxes_manual_request::MailPostMailboxesManualRequest;
 pub mod mail_post_mailboxes_manual_request_imap;
