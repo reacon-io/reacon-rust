@@ -27,9 +27,9 @@ pub struct ListEmailMentionsParams {
     pub limit: Option<i32>,
     pub cursor: Option<String>,
     /// Overrides the query limit, then bounded to 1–500.
-    pub x_lr_limit: Option<i32>,
+    pub x_reacon_limit: Option<i32>,
     /// Overrides the query cursor.
-    pub x_lr_cursor: Option<String>
+    pub x_reacon_cursor: Option<String>
 }
 
 /// struct for passing parameters to the method [`list_emails`]
@@ -42,9 +42,9 @@ pub struct ListEmailsParams {
     pub sources_limit: Option<i32>,
     pub only_if_free: Option<String>,
     /// Overrides the query cursor.
-    pub x_lr_cursor: Option<String>,
+    pub x_reacon_cursor: Option<String>,
     /// Page size; capped by the query limit when both are provided.
-    pub x_lr_limit: Option<i32>
+    pub x_reacon_limit: Option<i32>
 }
 
 /// struct for passing parameters to the method [`reveal_email`]
@@ -53,7 +53,7 @@ pub struct RevealEmailParams {
     pub email: String,
     pub limit: Option<i32>,
     /// Overrides the query limit, then bounded to 1–500.
-    pub x_lr_limit: Option<i32>
+    pub x_reacon_limit: Option<i32>
 }
 
 /// struct for passing parameters to the method [`reveal_email_by_id`]
@@ -62,7 +62,7 @@ pub struct RevealEmailByIdParams {
     pub id: String,
     pub limit: Option<i32>,
     /// Overrides the query limit, then bounded to 1–500.
-    pub x_lr_limit: Option<i32>
+    pub x_reacon_limit: Option<i32>
 }
 
 
@@ -160,7 +160,7 @@ pub async fn delete_email(configuration: &configuration::Configuration, params: 
     resp.json()
 }
 
-/// Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+/// Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 pub async fn list_email_mentions(configuration: &configuration::Configuration, params: ListEmailMentionsParams) -> Result<models::EmailMentionsPage, Error<ListEmailMentionsError>> {
 
     let uri_str = format!("{}/v1/emails/{email}/mentions", configuration.base_path, email=crate::apis::urlencode(params.email));
@@ -175,11 +175,11 @@ pub async fn list_email_mentions(configuration: &configuration::Configuration, p
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
-    if let Some(param_value) = params.x_lr_limit {
-        req_builder = req_builder.header("x-lr-limit", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_limit {
+        req_builder = req_builder.header("x-reacon-limit", param_value.to_string());
     }
-    if let Some(param_value) = params.x_lr_cursor {
-        req_builder = req_builder.header("x-lr-cursor", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_cursor {
+        req_builder = req_builder.header("x-reacon-cursor", param_value.to_string());
     }
     if let Some(ref apikey) = configuration.api_key {
         let key = apikey.key.clone();
@@ -196,7 +196,7 @@ pub async fn list_email_mentions(configuration: &configuration::Configuration, p
     resp.json()
 }
 
-/// Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+/// Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 pub async fn list_emails(configuration: &configuration::Configuration, params: ListEmailsParams) -> Result<models::EmailPage, Error<ListEmailsError>> {
 
     let uri_str = format!("{}/v1/emails", configuration.base_path);
@@ -221,11 +221,11 @@ pub async fn list_emails(configuration: &configuration::Configuration, params: L
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
-    if let Some(param_value) = params.x_lr_cursor {
-        req_builder = req_builder.header("x-lr-cursor", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_cursor {
+        req_builder = req_builder.header("x-reacon-cursor", param_value.to_string());
     }
-    if let Some(param_value) = params.x_lr_limit {
-        req_builder = req_builder.header("x-lr-limit", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_limit {
+        req_builder = req_builder.header("x-reacon-limit", param_value.to_string());
     }
     if let Some(ref apikey) = configuration.api_key {
         let key = apikey.key.clone();
@@ -254,8 +254,8 @@ pub async fn reveal_email(configuration: &configuration::Configuration, params: 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
-    if let Some(param_value) = params.x_lr_limit {
-        req_builder = req_builder.header("x-lr-limit", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_limit {
+        req_builder = req_builder.header("x-reacon-limit", param_value.to_string());
     }
     if let Some(ref apikey) = configuration.api_key {
         let key = apikey.key.clone();
@@ -284,8 +284,8 @@ pub async fn reveal_email_by_id(configuration: &configuration::Configuration, pa
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
-    if let Some(param_value) = params.x_lr_limit {
-        req_builder = req_builder.header("x-lr-limit", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_limit {
+        req_builder = req_builder.header("x-reacon-limit", param_value.to_string());
     }
     if let Some(ref apikey) = configuration.api_key {
         let key = apikey.key.clone();

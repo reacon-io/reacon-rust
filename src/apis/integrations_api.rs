@@ -130,15 +130,15 @@ pub struct ExecuteIntegrationCapabilityParams {
     pub capability: String,
     pub execute_integration_capability_request: models::ExecuteIntegrationCapabilityRequest,
     /// Optional origin signing profile. If any origin header is present, all five are required.
-    pub x_lumenreach_integration: Option<String>,
+    pub x_reacon_integration: Option<String>,
     /// Required together with the other Segment origin headers when origin signing is used.
-    pub x_lumenreach_install_id: Option<String>,
+    pub x_reacon_install_id: Option<String>,
     /// Required together with the other Segment origin headers when origin signing is used.
-    pub x_lumenreach_timestamp: Option<String>,
+    pub x_reacon_timestamp: Option<String>,
     /// Required together with the other Segment origin headers when origin signing is used.
-    pub x_lumenreach_event_id: Option<String>,
+    pub x_reacon_event_id: Option<String>,
     /// Required together with the other Segment origin headers when origin signing is used.
-    pub x_lumenreach_signature: Option<String>
+    pub x_reacon_signature: Option<String>
 }
 
 /// struct for passing parameters to the method [`get_airtable_mapping_options`]
@@ -1336,20 +1336,20 @@ pub async fn execute_integration_capability(configuration: &configuration::Confi
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
-    if let Some(param_value) = params.x_lumenreach_integration {
-        req_builder = req_builder.header("x-lumenreach-integration", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_integration {
+        req_builder = req_builder.header("x-reacon-integration", param_value.to_string());
     }
-    if let Some(param_value) = params.x_lumenreach_install_id {
-        req_builder = req_builder.header("x-lumenreach-install-id", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_install_id {
+        req_builder = req_builder.header("x-reacon-install-id", param_value.to_string());
     }
-    if let Some(param_value) = params.x_lumenreach_timestamp {
-        req_builder = req_builder.header("x-lumenreach-timestamp", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_timestamp {
+        req_builder = req_builder.header("x-reacon-timestamp", param_value.to_string());
     }
-    if let Some(param_value) = params.x_lumenreach_event_id {
-        req_builder = req_builder.header("x-lumenreach-event-id", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_event_id {
+        req_builder = req_builder.header("x-reacon-event-id", param_value.to_string());
     }
-    if let Some(param_value) = params.x_lumenreach_signature {
-        req_builder = req_builder.header("x-lumenreach-signature", param_value.to_string());
+    if let Some(param_value) = params.x_reacon_signature {
+        req_builder = req_builder.header("x-reacon-signature", param_value.to_string());
     }
     if let Some(ref apikey) = configuration.api_key {
         let key = apikey.key.clone();

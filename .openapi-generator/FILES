@@ -392,7 +392,6 @@ src/models/mail_post_inbox_by_message_id_reply_request.rs
 src/models/mail_post_inbox_by_message_id_reply_response200.rs
 src/models/mail_post_inbox_by_message_id_request.rs
 src/models/mail_post_inbox_by_message_id_response200.rs
-src/models/mail_post_inbox_by_message_id_response200_message.rs
 src/models/mail_post_mailboxes_manual_request.rs
 src/models/mail_post_mailboxes_manual_request_imap.rs
 src/models/mail_post_mailboxes_manual_request_smtp.rs

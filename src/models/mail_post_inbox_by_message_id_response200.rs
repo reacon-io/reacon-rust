@@ -13,14 +13,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MailPostInboxByMessageIdResponse200 {
-    #[serde(rename = "message", deserialize_with = "Option::deserialize")]
-    pub message: Option<Box<models::MailInboxMessageRecord>>,
+    #[serde(rename = "message")]
+    pub message: Box<models::MailInboxMessageRecord>,
 }
 
 impl MailPostInboxByMessageIdResponse200 {
-    pub fn new(message: Option<models::MailInboxMessageRecord>) -> MailPostInboxByMessageIdResponse200 {
+    pub fn new(message: models::MailInboxMessageRecord) -> MailPostInboxByMessageIdResponse200 {
         MailPostInboxByMessageIdResponse200 {
-            message: message.map(Box::new),
+            message: Box::new(message),
         }
     }
 }
