@@ -1,6 +1,6 @@
 [package]
 name = "reacon-sdk"
-version = "10.0.0-beta.6"
+version = "10.0.0-beta.7"
 authors = ["Reacon <achazal@reacon.io>"]
 description = "Official Reacon API client for Rust"
 homepage = "https://reacon.io"
