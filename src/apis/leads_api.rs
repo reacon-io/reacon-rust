@@ -60,7 +60,7 @@ pub struct ListLeadsParams {
 #[derive(Clone, Debug)]
 pub struct UpdateLeadParams {
     pub lead_id: String,
-    pub update_lead_request: models::UpdateLeadRequest
+    pub update_lead_request: Option<models::UpdateLeadRequest>
 }
 
 
