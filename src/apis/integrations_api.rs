@@ -196,7 +196,7 @@ pub struct InspectGoogleSheetParams {
 #[derive(Clone, Debug)]
 pub struct LinkMcpIdentityParams {
     pub team_id: String,
-    pub link_mcp_identity_request: models::LinkMcpIdentityRequest
+    pub link_mcp_identity_request: Option<models::LinkMcpIdentityRequest>
 }
 
 /// struct for passing parameters to the method [`list_integration_connections`]
@@ -232,7 +232,7 @@ pub struct ListSheetWorkflowsParams {
 pub struct PreviewSheetWorkflowParams {
     pub team_id: String,
     pub workflow_id: String,
-    pub preview_sheet_workflow_request: models::PreviewSheetWorkflowRequest
+    pub preview_sheet_workflow_request: Option<models::PreviewSheetWorkflowRequest>
 }
 
 /// struct for passing parameters to the method [`queue_integration_lead_export`]
@@ -248,7 +248,7 @@ pub struct QueueIntegrationLeadExportParams {
 pub struct QueueNotificationTestParams {
     pub team_id: String,
     pub connection_id: String,
-    pub queue_notification_test_request: models::QueueNotificationTestRequest
+    pub queue_notification_test_request: Option<models::QueueNotificationTestRequest>
 }
 
 /// struct for passing parameters to the method [`rotate_coda_credential`]
@@ -272,7 +272,7 @@ pub struct RotateFreshsalesCredentialParams {
 pub struct RunSheetWorkflowParams {
     pub team_id: String,
     pub workflow_id: String,
-    pub run_sheet_workflow_request: models::RunSheetWorkflowRequest
+    pub run_sheet_workflow_request: Option<models::RunSheetWorkflowRequest>
 }
 
 /// struct for passing parameters to the method [`save_sheet_workflow`]
@@ -286,14 +286,14 @@ pub struct SaveSheetWorkflowParams {
 #[derive(Clone, Debug)]
 pub struct StartAttioOAuthParams {
     pub team_id: String,
-    pub start_attio_o_auth_request: models::StartAttioOAuthRequest
+    pub start_attio_o_auth_request: Option<models::StartAttioOAuthRequest>
 }
 
 /// struct for passing parameters to the method [`start_google_sheets_o_auth`]
 #[derive(Clone, Debug)]
 pub struct StartGoogleSheetsOAuthParams {
     pub team_id: String,
-    pub start_google_sheets_o_auth_request: models::StartGoogleSheetsOAuthRequest
+    pub start_google_sheets_o_auth_request: Option<models::StartGoogleSheetsOAuthRequest>
 }
 
 /// struct for passing parameters to the method [`start_integration_o_auth`]
@@ -301,7 +301,7 @@ pub struct StartGoogleSheetsOAuthParams {
 pub struct StartIntegrationOAuthParams {
     pub team_id: String,
     pub provider: String,
-    pub start_integration_o_auth_request: models::StartIntegrationOAuthRequest
+    pub start_integration_o_auth_request: Option<models::StartIntegrationOAuthRequest>
 }
 
 /// struct for passing parameters to the method [`test_integration_connection`]
