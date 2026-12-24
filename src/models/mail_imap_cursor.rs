@@ -17,6 +17,8 @@ pub struct MailImapCursor {
     pub last_uid: f64,
     #[serde(rename = "mailboxPath")]
     pub mailbox_path: String,
+    #[serde(rename = "skipped", skip_serializing_if = "Option::is_none")]
+    pub skipped: Option<Box<models::MailImapSkippedMessages>>,
     #[serde(rename = "uidValidity")]
     pub uid_validity: String,
 }
@@ -26,6 +28,7 @@ impl MailImapCursor {
         MailImapCursor {
             last_uid,
             mailbox_path,
+            skipped: None,
             uid_validity,
         }
     }

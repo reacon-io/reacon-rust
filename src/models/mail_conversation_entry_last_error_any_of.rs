@@ -21,6 +21,9 @@ pub struct MailConversationEntryLastErrorAnyOf {
     pub outcome: Outcome,
     #[serde(rename = "retryAfterMs", skip_serializing_if = "Option::is_none")]
     pub retry_after_ms: Option<f64>,
+    /// `sender`: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+    #[serde(rename = "scope", skip_serializing_if = "Option::is_none")]
+    pub scope: Option<Scope>,
 }
 
 impl MailConversationEntryLastErrorAnyOf {
@@ -30,6 +33,7 @@ impl MailConversationEntryLastErrorAnyOf {
             message,
             outcome,
             retry_after_ms: None,
+            scope: None,
         }
     }
 }
@@ -43,6 +47,18 @@ pub enum Outcome {
 impl Default for Outcome {
     fn default() -> Outcome {
         Self::TemporaryFailure
+    }
+}
+/// `sender`: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Scope {
+    #[serde(rename = "sender")]
+    Sender,
+}
+
+impl Default for Scope {
+    fn default() -> Scope {
+        Self::Sender
     }
 }
 

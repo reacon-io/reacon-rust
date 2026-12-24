@@ -27,6 +27,7 @@ pub struct GetEmailInsightsParams {
 pub enum GetEmailInsightsError {
     Status400(models::ApiError),
     Status401(models::ApiError),
+    Status402(models::ApiError),
     Status403(models::ApiError),
     Status429(models::ApiError),
     Status500(models::ApiError),
@@ -35,7 +36,7 @@ pub enum GetEmailInsightsError {
 }
 
 
-/// Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+/// Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
 pub async fn get_email_insights(configuration: &configuration::Configuration, params: GetEmailInsightsParams) -> Result<models::InsightsResponse, Error<GetEmailInsightsError>> {
 
     let uri_str = format!("{}/v1/insights/{email}", configuration.base_path, email=crate::apis::urlencode(params.email));
