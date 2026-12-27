@@ -93,8 +93,8 @@ src/models/email_not_found_error.rs
 src/models/email_not_found_error_error.rs
 src/models/email_page.rs
 src/models/email_page_results_inner.rs
-src/models/email_page_results_inner_sources_inner.rs
 src/models/email_reveal_response.rs
+src/models/email_reveal_response_mentions_inner.rs
 src/models/email_reveal_response_profile.rs
 src/models/excel_workbook_inspection_response.rs
 src/models/excel_workbook_inspection_response_inspection.rs
@@ -137,6 +137,7 @@ src/models/insight_role.rs
 src/models/insight_social_profile.rs
 src/models/insight_source.rs
 src/models/insight_started_event.rs
+src/models/insights_required_error.rs
 src/models/insights_response.rs
 src/models/inspect_coda_table_request.rs
 src/models/inspect_excel_workbook_request.rs
