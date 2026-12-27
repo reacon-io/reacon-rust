@@ -12,7 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct EmailRevealResponseMentionsInner {
+pub struct EmailPageResultsInnerSourcesInner {
     #[serde(rename = "domain")]
     pub domain: String,
     #[serde(rename = "email")]
@@ -27,9 +27,9 @@ pub struct EmailRevealResponseMentionsInner {
     pub source_url: String,
 }
 
-impl EmailRevealResponseMentionsInner {
-    pub fn new(domain: String, email: String, first_seen: String, last_seen: String, source_type: String, source_url: String) -> EmailRevealResponseMentionsInner {
-        EmailRevealResponseMentionsInner {
+impl EmailPageResultsInnerSourcesInner {
+    pub fn new(domain: String, email: String, first_seen: String, last_seen: String, source_type: String, source_url: String) -> EmailPageResultsInnerSourcesInner {
+        EmailPageResultsInnerSourcesInner {
             domain,
             email,
             first_seen,
