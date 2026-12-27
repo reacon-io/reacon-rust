@@ -13,17 +13,16 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EmailRevealResponse {
-    /// No longer returned, removed in the next release. Use listEmailMentions.
-    #[serde(rename = "mentions", skip_serializing_if = "Option::is_none")]
-    pub mentions: Option<Vec<models::EmailRevealResponseMentionsInner>>,
+    #[serde(rename = "mentions")]
+    pub mentions: Vec<models::EmailPageResultsInnerSourcesInner>,
     #[serde(rename = "profile")]
     pub profile: Box<models::EmailRevealResponseProfile>,
 }
 
 impl EmailRevealResponse {
-    pub fn new(profile: models::EmailRevealResponseProfile) -> EmailRevealResponse {
+    pub fn new(mentions: Vec<models::EmailPageResultsInnerSourcesInner>, profile: models::EmailRevealResponseProfile) -> EmailRevealResponse {
         EmailRevealResponse {
-            mentions: None,
+            mentions,
             profile: Box::new(profile),
         }
     }

@@ -13,8 +13,6 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EmailRevealResponseProfile {
-    #[serde(rename = "active_sources", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub active_sources: Option<Option<i32>>,
     #[serde(rename = "category", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub category: Option<Option<String>>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
@@ -51,7 +49,6 @@ pub struct EmailRevealResponseProfile {
 impl EmailRevealResponseProfile {
     pub fn new(domain: String, email: String, first_seen: String, id: String, last_seen: String, score: f64, status: String) -> EmailRevealResponseProfile {
         EmailRevealResponseProfile {
-            active_sources: None,
             category: None,
             created_at: None,
             domain,

@@ -39,6 +39,7 @@ pub struct ListEmailsParams {
     pub limit: Option<i32>,
     pub offset: Option<i32>,
     pub cursor: Option<String>,
+    pub sources_limit: Option<i32>,
     pub only_if_free: Option<String>,
     /// Overrides the query cursor.
     pub x_reacon_cursor: Option<String>,
@@ -50,16 +51,18 @@ pub struct ListEmailsParams {
 #[derive(Clone, Debug)]
 pub struct RevealEmailParams {
     pub email: String,
-    /// Ignored, removed in the next release.
-    pub limit: Option<i32>
+    pub limit: Option<i32>,
+    /// Overrides the query limit, then bounded to 1–500.
+    pub x_reacon_limit: Option<i32>
 }
 
 /// struct for passing parameters to the method [`reveal_email_by_id`]
 #[derive(Clone, Debug)]
 pub struct RevealEmailByIdParams {
     pub id: String,
-    /// Ignored, removed in the next release.
-    pub limit: Option<i32>
+    pub limit: Option<i32>,
+    /// Overrides the query limit, then bounded to 1–500.
+    pub x_reacon_limit: Option<i32>
 }
 
 
@@ -82,7 +85,7 @@ pub enum DeleteEmailError {
 pub enum ListEmailMentionsError {
     Status400(models::ApiError),
     Status401(models::ApiError),
-    Status403(models::InsightsRequiredError),
+    Status403(models::ApiError),
     Status429(models::ApiError),
     Status500(models::ApiError),
     DefaultResponse(models::ApiError),
@@ -157,7 +160,7 @@ pub async fn delete_email(configuration: &configuration::Configuration, params: 
     resp.json()
 }
 
-/// Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+/// Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 pub async fn list_email_mentions(configuration: &configuration::Configuration, params: ListEmailMentionsParams) -> Result<models::EmailMentionsPage, Error<ListEmailMentionsError>> {
 
     let uri_str = format!("{}/v1/emails/{email}/mentions", configuration.base_path, email=crate::apis::urlencode(params.email));
@@ -193,7 +196,7 @@ pub async fn list_email_mentions(configuration: &configuration::Configuration, p
     resp.json()
 }
 
-/// Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+/// Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 pub async fn list_emails(configuration: &configuration::Configuration, params: ListEmailsParams) -> Result<models::EmailPage, Error<ListEmailsError>> {
 
     let uri_str = format!("{}/v1/emails", configuration.base_path);
@@ -208,6 +211,9 @@ pub async fn list_emails(configuration: &configuration::Configuration, params: L
     }
     if let Some(ref param_value) = params.cursor {
         req_builder = req_builder.query(&[("cursor", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.sources_limit {
+        req_builder = req_builder.query(&[("sourcesLimit", &param_value.to_string())]);
     }
     if let Some(ref param_value) = params.only_if_free {
         req_builder = req_builder.query(&[("onlyIfFree", &param_value.to_string())]);
@@ -236,7 +242,7 @@ pub async fn list_emails(configuration: &configuration::Configuration, params: L
     resp.json()
 }
 
-/// Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+/// Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
 pub async fn reveal_email(configuration: &configuration::Configuration, params: RevealEmailParams) -> Result<models::EmailRevealResponse, Error<RevealEmailError>> {
 
     let uri_str = format!("{}/v1/emails/{email}", configuration.base_path, email=crate::apis::urlencode(params.email));
@@ -247,6 +253,9 @@ pub async fn reveal_email(configuration: &configuration::Configuration, params: 
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = params.x_reacon_limit {
+        req_builder = req_builder.header("x-reacon-limit", param_value.to_string());
     }
     if let Some(ref apikey) = configuration.api_key {
         let key = apikey.key.clone();
@@ -263,7 +272,7 @@ pub async fn reveal_email(configuration: &configuration::Configuration, params: 
     resp.json()
 }
 
-/// Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+/// Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
 pub async fn reveal_email_by_id(configuration: &configuration::Configuration, params: RevealEmailByIdParams) -> Result<models::EmailRevealResponse, Error<RevealEmailByIdError>> {
 
     let uri_str = format!("{}/v1/emails/id/{id}", configuration.base_path, id=crate::apis::urlencode(params.id));
@@ -274,6 +283,9 @@ pub async fn reveal_email_by_id(configuration: &configuration::Configuration, pa
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = params.x_reacon_limit {
+        req_builder = req_builder.header("x-reacon-limit", param_value.to_string());
     }
     if let Some(ref apikey) = configuration.api_key {
         let key = apikey.key.clone();
