@@ -39,6 +39,7 @@ pub struct ListEmailsParams {
     pub limit: Option<i32>,
     pub offset: Option<i32>,
     pub cursor: Option<String>,
+    /// Accepted and ignored: this list no longer carries sources.
     pub sources_limit: Option<i32>,
     pub only_if_free: Option<String>,
     /// Overrides the query cursor.
@@ -51,8 +52,9 @@ pub struct ListEmailsParams {
 #[derive(Clone, Debug)]
 pub struct RevealEmailParams {
     pub email: String,
+    /// Accepted and ignored: a reveal no longer carries sources.
     pub limit: Option<i32>,
-    /// Overrides the query limit, then bounded to 1–500.
+    /// Accepted and ignored: a reveal no longer carries sources.
     pub x_reacon_limit: Option<i32>
 }
 
@@ -60,8 +62,9 @@ pub struct RevealEmailParams {
 #[derive(Clone, Debug)]
 pub struct RevealEmailByIdParams {
     pub id: String,
+    /// Accepted and ignored: a reveal no longer carries sources.
     pub limit: Option<i32>,
-    /// Overrides the query limit, then bounded to 1–500.
+    /// Accepted and ignored: a reveal no longer carries sources.
     pub x_reacon_limit: Option<i32>
 }
 
@@ -160,7 +163,7 @@ pub async fn delete_email(configuration: &configuration::Configuration, params: 
     resp.json()
 }
 
-/// Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+/// Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED and insightsUrl, the page that opens it. A page holds at most 50 sources: a higher limit is accepted and answered with 50, so follow nextCursor to read them all. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 pub async fn list_email_mentions(configuration: &configuration::Configuration, params: ListEmailMentionsParams) -> Result<models::EmailMentionsPage, Error<ListEmailMentionsError>> {
 
     let uri_str = format!("{}/v1/emails/{email}/mentions", configuration.base_path, email=crate::apis::urlencode(params.email));
@@ -196,7 +199,7 @@ pub async fn list_email_mentions(configuration: &configuration::Configuration, p
     resp.json()
 }
 
-/// Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+/// Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 pub async fn list_emails(configuration: &configuration::Configuration, params: ListEmailsParams) -> Result<models::EmailPage, Error<ListEmailsError>> {
 
     let uri_str = format!("{}/v1/emails", configuration.base_path);
@@ -242,7 +245,7 @@ pub async fn list_emails(configuration: &configuration::Configuration, params: L
     resp.json()
 }
 
-/// Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+/// Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
 pub async fn reveal_email(configuration: &configuration::Configuration, params: RevealEmailParams) -> Result<models::EmailRevealResponse, Error<RevealEmailError>> {
 
     let uri_str = format!("{}/v1/emails/{email}", configuration.base_path, email=crate::apis::urlencode(params.email));
@@ -272,7 +275,7 @@ pub async fn reveal_email(configuration: &configuration::Configuration, params: 
     resp.json()
 }
 
-/// Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+/// Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
 pub async fn reveal_email_by_id(configuration: &configuration::Configuration, params: RevealEmailByIdParams) -> Result<models::EmailRevealResponse, Error<RevealEmailByIdError>> {
 
     let uri_str = format!("{}/v1/emails/id/{id}", configuration.base_path, id=crate::apis::urlencode(params.id));

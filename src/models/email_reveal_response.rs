@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EmailRevealResponse {
+    /// Always an empty list. Use listEmailMentions for the sources.
     #[serde(rename = "mentions")]
     pub mentions: Vec<models::EmailPageResultsInnerSourcesInner>,
     #[serde(rename = "profile")]

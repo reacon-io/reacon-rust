@@ -19,11 +19,17 @@ pub struct InsightMentionExtractedEvent {
     pub email: String,
     #[serde(rename = "emailMoved")]
     pub email_moved: bool,
+    #[serde(rename = "excerpt", skip_serializing_if = "Option::is_none")]
+    pub excerpt: Option<String>,
+    #[serde(rename = "firstSeen")]
+    pub first_seen: String,
     #[serde(rename = "index")]
     pub index: i32,
     /// Known values: mention_extracted. Clients preserve future values.
     #[serde(rename = "kind")]
     pub kind: String,
+    #[serde(rename = "lastSeen")]
+    pub last_seen: String,
     #[serde(rename = "sourceType")]
     pub source_type: String,
     #[serde(rename = "sourceUrl")]
@@ -33,13 +39,16 @@ pub struct InsightMentionExtractedEvent {
 }
 
 impl InsightMentionExtractedEvent {
-    pub fn new(domain: String, email: String, email_moved: bool, index: i32, kind: String, source_type: String, source_url: String, total: i32) -> InsightMentionExtractedEvent {
+    pub fn new(domain: String, email: String, email_moved: bool, first_seen: String, index: i32, kind: String, last_seen: String, source_type: String, source_url: String, total: i32) -> InsightMentionExtractedEvent {
         InsightMentionExtractedEvent {
             domain,
             email,
             email_moved,
+            excerpt: None,
+            first_seen,
             index,
             kind,
+            last_seen,
             source_type,
             source_url,
             total,
