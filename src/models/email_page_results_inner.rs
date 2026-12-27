@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EmailPageResultsInner {
+    #[serde(rename = "active_sources", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub active_sources: Option<Option<i32>>,
     #[serde(rename = "category", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub category: Option<Option<String>>,
     #[serde(rename = "created_at")]
@@ -41,8 +43,10 @@ pub struct EmailPageResultsInner {
     pub revealed: bool,
     #[serde(rename = "score")]
     pub score: f64,
+    /// Always an empty list. Use listEmailMentions for the sources.
     #[serde(rename = "sources", skip_serializing_if = "Option::is_none")]
     pub sources: Option<Vec<models::EmailPageResultsInnerSourcesInner>>,
+    /// Always null.
     #[serde(rename = "sourcesNextCursor", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sources_next_cursor: Option<Option<String>>,
     /// Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
@@ -55,6 +59,7 @@ pub struct EmailPageResultsInner {
 impl EmailPageResultsInner {
     pub fn new(created_at: String, domain: String, first_seen: String, id: String, last_seen: String, revealed: bool, score: f64, status: String, updated_at: String) -> EmailPageResultsInner {
         EmailPageResultsInner {
+            active_sources: None,
             category: None,
             created_at,
             domain,
