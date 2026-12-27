@@ -19,6 +19,8 @@ pub struct InsightMention {
     pub email_moved: bool,
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
+    #[serde(rename = "excerpt", skip_serializing_if = "Option::is_none")]
+    pub excerpt: Option<String>,
     #[serde(rename = "firstSeen")]
     pub first_seen: String,
     #[serde(rename = "insight", skip_serializing_if = "Option::is_none")]
@@ -37,6 +39,7 @@ impl InsightMention {
             domain,
             email_moved,
             error: None,
+            excerpt: None,
             first_seen,
             insight: None,
             last_seen,
