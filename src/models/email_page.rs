@@ -13,17 +13,25 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EmailPage {
+    /// True when the page ends where the free plan does and there are more emails.
+    #[serde(rename = "limitedByPlan", skip_serializing_if = "Option::is_none")]
+    pub limited_by_plan: Option<bool>,
     #[serde(rename = "nextCursor", deserialize_with = "Option::deserialize")]
     pub next_cursor: Option<String>,
     #[serde(rename = "results")]
     pub results: Vec<models::EmailPageResultsInner>,
+    /// Every email known at the domain, whatever this page shows.
+    #[serde(rename = "total", skip_serializing_if = "Option::is_none")]
+    pub total: Option<i32>,
 }
 
 impl EmailPage {
     pub fn new(next_cursor: Option<String>, results: Vec<models::EmailPageResultsInner>) -> EmailPage {
         EmailPage {
+            limited_by_plan: None,
             next_cursor,
             results,
+            total: None,
         }
     }
 }
