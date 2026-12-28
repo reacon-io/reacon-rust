@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct InsightsResponse {
+    #[serde(rename = "accounts", skip_serializing_if = "Option::is_none")]
+    pub accounts: Option<models::InsightAccounts>,
     #[serde(rename = "email")]
     pub email: String,
     #[serde(rename = "mentions")]
@@ -26,6 +28,7 @@ pub struct InsightsResponse {
 impl InsightsResponse {
     pub fn new(email: String, mentions: Vec<models::InsightMention>, platforms: Vec<String>, platform_scan: models::InsightPlatformScan) -> InsightsResponse {
         InsightsResponse {
+            accounts: None,
             email,
             mentions,
             platforms,
