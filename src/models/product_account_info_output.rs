@@ -15,6 +15,9 @@ use serde::{Deserialize, Serialize};
 pub struct ProductAccountInfoOutput {
     #[serde(rename = "creditsAvailable")]
     pub credits_available: i32,
+    /// Credits left in halves of a credit; creditsAvailable rounds it down.
+    #[serde(rename = "creditsAvailableExact", skip_serializing_if = "Option::is_none")]
+    pub credits_available_exact: Option<f64>,
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
     #[serde(rename = "name")]
@@ -29,6 +32,7 @@ impl ProductAccountInfoOutput {
     pub fn new(credits_available: i32, id: uuid::Uuid, name: String, plan: Option<String>, r#type: String) -> ProductAccountInfoOutput {
         ProductAccountInfoOutput {
             credits_available,
+            credits_available_exact: None,
             id,
             name,
             plan,

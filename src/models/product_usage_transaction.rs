@@ -15,6 +15,9 @@ use serde::{Deserialize, Serialize};
 pub struct ProductUsageTransaction {
     #[serde(rename = "amount")]
     pub amount: i32,
+    /// The amount in halves of a credit; amount rounds it away from zero.
+    #[serde(rename = "amountExact", skip_serializing_if = "Option::is_none")]
+    pub amount_exact: Option<f64>,
     #[serde(rename = "description", deserialize_with = "Option::deserialize")]
     pub description: Option<String>,
     #[serde(rename = "id")]
@@ -29,6 +32,7 @@ impl ProductUsageTransaction {
     pub fn new(amount: i32, description: Option<String>, id: uuid::Uuid, occurred_at: String, r#type: String) -> ProductUsageTransaction {
         ProductUsageTransaction {
             amount,
+            amount_exact: None,
             description,
             id,
             occurred_at,
