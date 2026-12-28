@@ -13,8 +13,12 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct InsightPlatformDetectedEvent {
+    #[serde(rename = "account", skip_serializing_if = "Option::is_none")]
+    pub account: Option<models::InsightPlatformAccount>,
     #[serde(rename = "email")]
     pub email: String,
+    #[serde(rename = "group", skip_serializing_if = "Option::is_none")]
+    pub group: Option<models::InsightPlatformGroup>,
     /// Known values: platform_detected. Clients preserve future values.
     #[serde(rename = "kind")]
     pub kind: String,
@@ -25,7 +29,9 @@ pub struct InsightPlatformDetectedEvent {
 impl InsightPlatformDetectedEvent {
     pub fn new(email: String, kind: String, platform: String) -> InsightPlatformDetectedEvent {
         InsightPlatformDetectedEvent {
+            account: None,
             email,
+            group: None,
             kind,
             platform,
         }
