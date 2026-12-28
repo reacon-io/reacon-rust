@@ -37,8 +37,12 @@ pub struct EmailPageResultsInner {
     pub last_seen: String,
     #[serde(rename = "linkedin", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub linkedin: Option<Option<String>>,
+    #[serde(rename = "linkedin_known", skip_serializing_if = "Option::is_none")]
+    pub linkedin_known: Option<bool>,
     #[serde(rename = "position", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub position: Option<Option<String>>,
+    #[serde(rename = "position_known", skip_serializing_if = "Option::is_none")]
+    pub position_known: Option<bool>,
     #[serde(rename = "revealed")]
     pub revealed: bool,
     #[serde(rename = "score")]
@@ -71,7 +75,9 @@ impl EmailPageResultsInner {
             last_name: None,
             last_seen,
             linkedin: None,
+            linkedin_known: None,
             position: None,
+            position_known: None,
             revealed,
             score,
             sources: None,

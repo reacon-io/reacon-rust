@@ -105,6 +105,19 @@ pub fn build_client(builder: reqwest::ClientBuilder) -> Result<reqwest::Client, 
         .build()
 }
 
+/// A Web insights search can take about 50 seconds; every other call keeps 30.
+/// A configured limit of exactly 30 seconds is the default here.
+fn operation_timeout(configured: Duration, path: &str) -> Duration {
+    let insights = path
+        .strip_prefix("/v1/insights/")
+        .is_some_and(|email| !email.is_empty() && !email.contains('/'));
+    if insights && configured == Duration::from_secs(30) {
+        Duration::from_secs(90)
+    } else {
+        configured
+    }
+}
+
 pub(crate) struct BufferedResponse {
     status: StatusCode,
     headers: HeaderMap,
@@ -115,7 +128,7 @@ pub(crate) async fn execute<E>(
     configuration: &Configuration,
     request: reqwest::Request,
 ) -> Result<BufferedResponse, Error<E>> {
-    let duration = configuration.request_timeout;
+    let duration = operation_timeout(configuration.request_timeout, request.url().path());
     let deadline = tokio::time::Instant::now()
         .checked_add(duration)
         .filter(|_| !duration.is_zero())

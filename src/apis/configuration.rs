@@ -16,6 +16,7 @@ pub struct Configuration {
     pub user_agent: Option<String>,
     pub client: reqwest::Client,
     /// Total network deadline through response body reads; defaults to 30 seconds.
+    /// get_email_insights waits 90 seconds instead of exactly 30; any other value applies to it too.
     pub request_timeout: std::time::Duration,
     pub basic_auth: Option<BasicAuth>,
     pub oauth_access_token: Option<String>,
