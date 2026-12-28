@@ -15,8 +15,14 @@ use serde::{Deserialize, Serialize};
 pub struct ProductUsageOutput {
     #[serde(rename = "creditsAvailable")]
     pub credits_available: i32,
+    /// Credits left in halves of a credit; creditsAvailable rounds it down.
+    #[serde(rename = "creditsAvailableExact", skip_serializing_if = "Option::is_none")]
+    pub credits_available_exact: Option<f64>,
     #[serde(rename = "creditsUsed")]
     pub credits_used: i32,
+    /// Credits used in halves of a credit; creditsUsed rounds it up.
+    #[serde(rename = "creditsUsedExact", skip_serializing_if = "Option::is_none")]
+    pub credits_used_exact: Option<f64>,
     #[serde(rename = "nextExpiration", deserialize_with = "Option::deserialize")]
     pub next_expiration: Option<String>,
     #[serde(rename = "requests")]
@@ -27,7 +33,9 @@ impl ProductUsageOutput {
     pub fn new(credits_available: i32, credits_used: i32, next_expiration: Option<String>, requests: i32) -> ProductUsageOutput {
         ProductUsageOutput {
             credits_available,
+            credits_available_exact: None,
             credits_used,
+            credits_used_exact: None,
             next_expiration,
             requests,
         }
