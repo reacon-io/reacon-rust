@@ -986,6 +986,8 @@ pub mod product_connected_apps_execution;
 pub use self::product_connected_apps_execution::ProductConnectedAppsExecution;
 pub mod product_connected_apps_output;
 pub use self::product_connected_apps_output::ProductConnectedAppsOutput;
+pub mod product_created_lead;
+pub use self::product_created_lead::ProductCreatedLead;
 pub mod product_custom_attribute;
 pub use self::product_custom_attribute::ProductCustomAttribute;
 pub mod product_custom_attribute_create_execution;

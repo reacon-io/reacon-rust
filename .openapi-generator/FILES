@@ -515,6 +515,7 @@ src/models/product_connected_app_push_input.rs
 src/models/product_connected_app_push_output.rs
 src/models/product_connected_apps_execution.rs
 src/models/product_connected_apps_output.rs
+src/models/product_created_lead.rs
 src/models/product_custom_attribute.rs
 src/models/product_custom_attribute_create_execution.rs
 src/models/product_custom_attribute_create_input.rs

@@ -16,7 +16,7 @@ pub struct ProductLeadCreateExecution {
     #[serde(rename = "executionId")]
     pub execution_id: uuid::Uuid,
     #[serde(rename = "output")]
-    pub output: Box<models::ProductLeadWithAttributes>,
+    pub output: Box<models::ProductCreatedLead>,
     #[serde(rename = "replay")]
     pub replay: bool,
     #[serde(rename = "tool")]
@@ -24,7 +24,7 @@ pub struct ProductLeadCreateExecution {
 }
 
 impl ProductLeadCreateExecution {
-    pub fn new(execution_id: uuid::Uuid, output: models::ProductLeadWithAttributes, replay: bool, tool: Tool) -> ProductLeadCreateExecution {
+    pub fn new(execution_id: uuid::Uuid, output: models::ProductCreatedLead, replay: bool, tool: Tool) -> ProductLeadCreateExecution {
         ProductLeadCreateExecution {
             execution_id,
             output: Box::new(output),
