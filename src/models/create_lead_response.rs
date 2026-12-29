@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreateLeadResponse {
+    /// false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.
+    #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
+    pub created: Option<bool>,
     #[serde(rename = "lead")]
     pub lead: Box<models::CreateLeadResponseLead>,
 }
@@ -20,6 +23,7 @@ pub struct CreateLeadResponse {
 impl CreateLeadResponse {
     pub fn new(lead: models::CreateLeadResponseLead) -> CreateLeadResponse {
         CreateLeadResponse {
+            created: None,
             lead: Box::new(lead),
         }
     }

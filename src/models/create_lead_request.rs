@@ -15,6 +15,9 @@ use serde::{Deserialize, Serialize};
 pub struct CreateLeadRequest {
     #[serde(rename = "company", skip_serializing_if = "Option::is_none")]
     pub company: Option<Box<models::CreateLeadRequestCompany>>,
+    /// A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.
+    #[serde(rename = "company_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub company_id: Option<Option<uuid::Uuid>>,
     #[serde(rename = "email")]
     pub email: String,
     #[serde(rename = "person", skip_serializing_if = "Option::is_none")]
@@ -27,6 +30,7 @@ impl CreateLeadRequest {
     pub fn new(email: String) -> CreateLeadRequest {
         CreateLeadRequest {
             company: None,
+            company_id: None,
             email,
             person: None,
             tags: None,

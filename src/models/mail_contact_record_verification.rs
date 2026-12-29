@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// MailContactRecordVerification : Our newest check result, if the team paid for one of this address in any month; otherwise only the status the team brought itself.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MailContactRecordVerification {
     #[serde(rename = "lastVerifiedAt", deserialize_with = "Option::deserialize")]
@@ -20,6 +21,7 @@ pub struct MailContactRecordVerification {
 }
 
 impl MailContactRecordVerification {
+    /// Our newest check result, if the team paid for one of this address in any month; otherwise only the status the team brought itself.
     pub fn new(last_verified_at: Option<String>, status: Option<String>) -> MailContactRecordVerification {
         MailContactRecordVerification {
             last_verified_at,

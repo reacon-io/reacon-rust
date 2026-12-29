@@ -19,6 +19,9 @@ pub struct UpdateLeadRequest {
     pub company_addresses: Option<Option<Vec<models::CompanyListResultsInnerAddressesInner>>>,
     #[serde(rename = "company_founded_on", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub company_founded_on: Option<Option<String>>,
+    /// A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.
+    #[serde(rename = "company_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub company_id: Option<Option<uuid::Uuid>>,
     #[serde(rename = "company_industry", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub company_industry: Option<Option<String>>,
     #[serde(rename = "company_linkedin", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -63,6 +66,7 @@ impl UpdateLeadRequest {
             company: None,
             company_addresses: None,
             company_founded_on: None,
+            company_id: None,
             company_industry: None,
             company_linkedin: None,
             company_location: None,
