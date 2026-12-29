@@ -56,12 +56,12 @@ pub struct EmailPageResultsInner {
     /// Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
     #[serde(rename = "status")]
     pub status: String,
-    #[serde(rename = "updated_at")]
-    pub updated_at: String,
+    #[serde(rename = "updated_at", deserialize_with = "Option::deserialize")]
+    pub updated_at: Option<String>,
 }
 
 impl EmailPageResultsInner {
-    pub fn new(created_at: String, domain: String, first_seen: String, id: String, last_seen: String, revealed: bool, score: f64, status: String, updated_at: String) -> EmailPageResultsInner {
+    pub fn new(created_at: String, domain: String, first_seen: String, id: String, last_seen: String, revealed: bool, score: f64, status: String, updated_at: Option<String>) -> EmailPageResultsInner {
         EmailPageResultsInner {
             active_sources: None,
             category: None,
