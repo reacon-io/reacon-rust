@@ -17,6 +17,9 @@ pub struct InsightsResponse {
     pub accounts: Option<models::InsightAccounts>,
     #[serde(rename = "email")]
     pub email: String,
+    /// Since when your team has this result (UTC). Present only when you ask again for an email your team already has.
+    #[serde(rename = "fetchedAt", skip_serializing_if = "Option::is_none")]
+    pub fetched_at: Option<String>,
     #[serde(rename = "mentions")]
     pub mentions: Vec<models::InsightMention>,
     #[serde(rename = "platforms")]
@@ -30,6 +33,7 @@ impl InsightsResponse {
         InsightsResponse {
             accounts: None,
             email,
+            fetched_at: None,
             mentions,
             platforms,
             platform_scan,
