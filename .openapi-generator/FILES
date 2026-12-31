@@ -167,6 +167,7 @@ src/models/integration_provider_list.rs
 src/models/integration_provider_list_providers_inner.rs
 src/models/integration_provider_list_providers_inner_connectability.rs
 src/models/integration_provider_list_providers_inner_readiness.rs
+src/models/last_clear_result.rs
 src/models/lead_export_inner.rs
 src/models/lead_export_inner_company.rs
 src/models/lead_export_inner_person.rs
@@ -668,6 +669,7 @@ src/models/update_lead_response.rs
 src/models/update_lead_response_lead.rs
 src/models/update_sheet_workflow_state_request.rs
 src/models/verification_final.rs
+src/models/verification_pending.rs
 src/models/verification_progress.rs
 src/models/verification_response.rs
 src/models/verification_result.rs

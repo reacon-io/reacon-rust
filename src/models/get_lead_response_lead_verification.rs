@@ -17,6 +17,8 @@ pub struct GetLeadResponseLeadVerification {
     pub confidence_score: Option<f64>,
     #[serde(rename = "status", deserialize_with = "Option::deserialize")]
     pub status: Option<String>,
+    #[serde(rename = "verified_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub verified_at: Option<Option<String>>,
 }
 
 impl GetLeadResponseLeadVerification {
@@ -24,6 +26,7 @@ impl GetLeadResponseLeadVerification {
         GetLeadResponseLeadVerification {
             confidence_score,
             status,
+            verified_at: None,
         }
     }
 }

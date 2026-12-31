@@ -21,12 +21,17 @@ pub struct ApiError {
     pub error: String,
     #[serde(rename = "issues", skip_serializing_if = "Option::is_none")]
     pub issues: Option<Vec<models::ApiValidationIssue>>,
+    #[serde(rename = "lastClear", skip_serializing_if = "Option::is_none")]
+    pub last_clear: Option<models::LastClearResult>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
     #[serde(rename = "remainingCredits", skip_serializing_if = "Option::is_none")]
     pub remaining_credits: Option<f64>,
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
+    /// Seconds to wait before sending the request again; the same as the Retry-After header.
+    #[serde(rename = "retryAfterSeconds", skip_serializing_if = "Option::is_none")]
+    pub retry_after_seconds: Option<i32>,
     #[serde(rename = "statusCode", skip_serializing_if = "Option::is_none")]
     pub status_code: Option<i32>,
     #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
@@ -40,9 +45,11 @@ impl ApiError {
             details: None,
             error,
             issues: None,
+            last_clear: None,
             message: None,
             remaining_credits: None,
             request_id: None,
+            retry_after_seconds: None,
             status_code: None,
             updated_at: None,
         }

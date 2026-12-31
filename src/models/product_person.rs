@@ -31,6 +31,9 @@ pub struct ProductPerson {
     pub phone: Option<String>,
     #[serde(rename = "position", deserialize_with = "Option::deserialize")]
     pub position: Option<String>,
+    /// The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
+    #[serde(rename = "verificationCheckedAt", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub verification_checked_at: Option<Option<String>>,
     #[serde(rename = "verificationStatus", deserialize_with = "Option::deserialize")]
     pub verification_status: Option<String>,
 }
@@ -47,6 +50,7 @@ impl ProductPerson {
             location,
             phone,
             position,
+            verification_checked_at: None,
             verification_status,
         }
     }

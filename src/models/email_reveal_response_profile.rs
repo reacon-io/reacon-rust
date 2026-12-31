@@ -44,6 +44,8 @@ pub struct EmailRevealResponseProfile {
     /// Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
     #[serde(rename = "status")]
     pub status: String,
+    #[serde(rename = "status_checked_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub status_checked_at: Option<Option<String>>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<String>,
 }
@@ -66,6 +68,7 @@ impl EmailRevealResponseProfile {
             position: None,
             score,
             status,
+            status_checked_at: None,
             updated_at: None,
         }
     }
