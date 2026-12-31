@@ -14,6 +14,8 @@ use serde::{Deserialize, Serialize};
 /// IntegrationCapabilityResponseOutput : Null in preview mode; otherwise the result for the selected capability.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct IntegrationCapabilityResponseOutput {
+    #[serde(rename = "checkedAt")]
+    pub checked_at: String,
     #[serde(rename = "confidence")]
     pub confidence: f64,
     #[serde(rename = "email")]
@@ -22,8 +24,6 @@ pub struct IntegrationCapabilityResponseOutput {
     pub freshness: String,
     #[serde(rename = "status")]
     pub status: String,
-    #[serde(rename = "checkedAt")]
-    pub checked_at: String,
     #[serde(rename = "details")]
     pub details: models::CapabilityEmailVerifiedDetails,
     #[serde(rename = "score")]
@@ -40,13 +40,13 @@ pub struct IntegrationCapabilityResponseOutput {
 
 impl IntegrationCapabilityResponseOutput {
     /// Null in preview mode; otherwise the result for the selected capability.
-    pub fn new(confidence: f64, email: String, freshness: String, status: String, checked_at: String, details: models::CapabilityEmailVerifiedDetails, score: f64, sources: i32, contacts: Vec<models::CapabilityDomainSearchContactsInner>, domain: String) -> IntegrationCapabilityResponseOutput {
+    pub fn new(checked_at: String, confidence: f64, email: String, freshness: String, status: String, details: models::CapabilityEmailVerifiedDetails, score: f64, sources: i32, contacts: Vec<models::CapabilityDomainSearchContactsInner>, domain: String) -> IntegrationCapabilityResponseOutput {
         IntegrationCapabilityResponseOutput {
+            checked_at,
             confidence,
             email,
             freshness,
             status,
-            checked_at,
             details,
             score,
             sources,

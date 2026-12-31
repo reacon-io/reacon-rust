@@ -17,6 +17,8 @@ pub struct NamePattern {
     pub pattern: String,
     #[serde(rename = "score")]
     pub score: f64,
+    #[serde(rename = "seen", skip_serializing_if = "Option::is_none")]
+    pub seen: Option<i32>,
 }
 
 impl NamePattern {
@@ -24,6 +26,7 @@ impl NamePattern {
         NamePattern {
             pattern,
             score,
+            seen: None,
         }
     }
 }

@@ -11,13 +11,15 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// BatchVerificationItem : Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+/// BatchVerificationItem : Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BatchVerificationItem {
     #[serde(rename = "email")]
     pub email: String,
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<models::BatchVerificationError>,
+    #[serde(rename = "pending", skip_serializing_if = "Option::is_none")]
+    pub pending: Option<models::VerificationPending>,
     #[serde(rename = "result", skip_serializing_if = "Option::is_none")]
     pub result: Option<models::VerificationResult>,
     #[serde(rename = "stages")]
@@ -25,11 +27,12 @@ pub struct BatchVerificationItem {
 }
 
 impl BatchVerificationItem {
-    /// Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+    /// Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
     pub fn new(email: String, stages: Vec<models::VerificationStage>) -> BatchVerificationItem {
         BatchVerificationItem {
             email,
             error: None,
+            pending: None,
             result: None,
             stages,
         }

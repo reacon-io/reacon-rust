@@ -56,6 +56,8 @@ pub struct EmailPageResultsInner {
     /// Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
     #[serde(rename = "status")]
     pub status: String,
+    #[serde(rename = "status_checked_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub status_checked_at: Option<Option<String>>,
     #[serde(rename = "updated_at")]
     pub updated_at: String,
 }
@@ -83,6 +85,7 @@ impl EmailPageResultsInner {
             sources: None,
             sources_next_cursor: None,
             status,
+            status_checked_at: None,
             updated_at,
         }
     }

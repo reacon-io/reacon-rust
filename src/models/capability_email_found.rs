@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CapabilityEmailFound {
+    /// The day of the check behind the status, as midnight UTC. Missing when it is not known.
+    #[serde(rename = "checkedAt", skip_serializing_if = "Option::is_none")]
+    pub checked_at: Option<String>,
     #[serde(rename = "confidence")]
     pub confidence: f64,
     #[serde(rename = "email")]
@@ -26,6 +29,7 @@ pub struct CapabilityEmailFound {
 impl CapabilityEmailFound {
     pub fn new(confidence: f64, email: String, freshness: String, status: String) -> CapabilityEmailFound {
         CapabilityEmailFound {
+            checked_at: None,
             confidence,
             email,
             freshness,

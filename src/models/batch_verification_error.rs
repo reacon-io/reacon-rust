@@ -15,10 +15,15 @@ use serde::{Deserialize, Serialize};
 pub struct BatchVerificationError {
     #[serde(rename = "code")]
     pub code: String,
+    #[serde(rename = "lastClear", skip_serializing_if = "Option::is_none")]
+    pub last_clear: Option<models::LastClearResult>,
     #[serde(rename = "message")]
     pub message: String,
     #[serde(rename = "remainingCredits", skip_serializing_if = "Option::is_none")]
     pub remaining_credits: Option<f64>,
+    /// Seconds to wait before sending the request again; the same as the Retry-After header.
+    #[serde(rename = "retryAfterSeconds", skip_serializing_if = "Option::is_none")]
+    pub retry_after_seconds: Option<i32>,
     #[serde(rename = "updatedAt")]
     pub updated_at: String,
 }
@@ -27,8 +32,10 @@ impl BatchVerificationError {
     pub fn new(code: String, message: String, updated_at: String) -> BatchVerificationError {
         BatchVerificationError {
             code,
+            last_clear: None,
             message,
             remaining_credits: None,
+            retry_after_seconds: None,
             updated_at,
         }
     }

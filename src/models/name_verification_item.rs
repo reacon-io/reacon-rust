@@ -13,13 +13,18 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct NameVerificationItem {
+    #[serde(rename = "checkedAt", skip_serializing_if = "Option::is_none")]
+    pub checked_at: Option<String>,
+    #[serde(rename = "email", skip_serializing_if = "Option::is_none")]
+    pub email: Option<String>,
+    /// No longer sent: verdict unknown says that an address could not be checked.
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
     #[serde(rename = "id")]
     pub id: String,
     #[serde(rename = "updatedAt")]
     pub updated_at: String,
-    /// Known values: deliverable, undeliverable. Clients preserve future values.
+    /// Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.
     #[serde(rename = "verdict")]
     pub verdict: String,
 }
@@ -27,6 +32,8 @@ pub struct NameVerificationItem {
 impl NameVerificationItem {
     pub fn new(id: String, updated_at: String, verdict: String) -> NameVerificationItem {
         NameVerificationItem {
+            checked_at: None,
+            email: None,
             error: None,
             id,
             updated_at,

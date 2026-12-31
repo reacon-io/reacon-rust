@@ -15,6 +15,9 @@ use serde::{Deserialize, Serialize};
 pub struct VerificationResult {
     #[serde(rename = "acceptsAll", deserialize_with = "Option::deserialize")]
     pub accepts_all: Option<bool>,
+    /// What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.
+    #[serde(rename = "answer", skip_serializing_if = "Option::is_none")]
+    pub answer: Option<String>,
     #[serde(rename = "cached", skip_serializing_if = "Option::is_none")]
     pub cached: Option<bool>,
     /// Known values: live, 1d, 1w, 1m. Clients preserve future values.
@@ -22,8 +25,17 @@ pub struct VerificationResult {
     pub cache_policy: Option<String>,
     #[serde(rename = "catchAll")]
     pub catch_all: bool,
+    /// When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.
+    #[serde(rename = "checkedAt", skip_serializing_if = "Option::is_none")]
+    pub checked_at: Option<String>,
+    /// Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.
     #[serde(rename = "disposable")]
     pub disposable: bool,
+    /// Whether disposable was really tested. When it is false or missing, disposable says nothing.
+    #[serde(rename = "disposableChecked", skip_serializing_if = "Option::is_none")]
+    pub disposable_checked: Option<bool>,
+    #[serde(rename = "lastClear", skip_serializing_if = "Option::is_none")]
+    pub last_clear: Option<models::LastClearResult>,
     #[serde(rename = "mxHost", skip_serializing_if = "Option::is_none")]
     pub mx_host: Option<String>,
     #[serde(rename = "resolvedIp", skip_serializing_if = "Option::is_none")]
@@ -39,10 +51,14 @@ impl VerificationResult {
     pub fn new(accepts_all: Option<bool>, catch_all: bool, disposable: bool, status: String) -> VerificationResult {
         VerificationResult {
             accepts_all,
+            answer: None,
             cached: None,
             cache_policy: None,
             catch_all,
+            checked_at: None,
             disposable,
+            disposable_checked: None,
+            last_clear: None,
             mx_host: None,
             resolved_ip: None,
             score: None,

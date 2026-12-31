@@ -17,8 +17,13 @@ pub struct VerificationStreamError {
     pub code: String,
     #[serde(rename = "error")]
     pub error: String,
+    #[serde(rename = "lastClear", skip_serializing_if = "Option::is_none")]
+    pub last_clear: Option<models::LastClearResult>,
     #[serde(rename = "remainingCredits", skip_serializing_if = "Option::is_none")]
     pub remaining_credits: Option<f64>,
+    /// Seconds to wait before sending the request again; the same as the Retry-After header.
+    #[serde(rename = "retryAfterSeconds", skip_serializing_if = "Option::is_none")]
+    pub retry_after_seconds: Option<i32>,
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<i32>,
     #[serde(rename = "updatedAt")]
@@ -30,7 +35,9 @@ impl VerificationStreamError {
         VerificationStreamError {
             code,
             error,
+            last_clear: None,
             remaining_credits: None,
+            retry_after_seconds: None,
             status: None,
             updated_at,
         }

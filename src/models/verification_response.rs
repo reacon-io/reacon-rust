@@ -13,10 +13,21 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VerificationResponse {
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    /// When the mail server is asked again, if it said \"later\".
+    #[serde(rename = "nextRetryAt", skip_serializing_if = "Option::is_none")]
+    pub next_retry_at: Option<String>,
     #[serde(rename = "result")]
     pub result: models::VerificationResult,
+    /// Seconds to wait before sending the request again; the same as the Retry-After header.
+    #[serde(rename = "retryAfterSeconds", skip_serializing_if = "Option::is_none")]
+    pub retry_after_seconds: Option<i32>,
     #[serde(rename = "stages")]
     pub stages: Vec<models::VerificationStage>,
+    /// Only while the check is not finished: queued or processing. Clients preserve future values.
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
     #[serde(rename = "updatedAt")]
     pub updated_at: String,
 }
@@ -24,8 +35,12 @@ pub struct VerificationResponse {
 impl VerificationResponse {
     pub fn new(result: models::VerificationResult, stages: Vec<models::VerificationStage>, updated_at: String) -> VerificationResponse {
         VerificationResponse {
+            message: None,
+            next_retry_at: None,
             result,
+            retry_after_seconds: None,
             stages,
+            state: None,
             updated_at,
         }
     }

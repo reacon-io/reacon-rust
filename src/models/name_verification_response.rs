@@ -15,18 +15,34 @@ use serde::{Deserialize, Serialize};
 pub struct NameVerificationResponse {
     #[serde(rename = "globalStages")]
     pub global_stages: Vec<models::VerificationStage>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "nextRetryAt", skip_serializing_if = "Option::is_none")]
+    pub next_retry_at: Option<String>,
     #[serde(rename = "patterns")]
     pub patterns: Vec<models::NamePattern>,
     #[serde(rename = "results")]
     pub results: Vec<models::NameVerificationItem>,
+    #[serde(rename = "retryAfterSeconds", skip_serializing_if = "Option::is_none")]
+    pub retry_after_seconds: Option<i32>,
+    /// Known values: queued, processing. Clients preserve future values.
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
 }
 
 impl NameVerificationResponse {
     pub fn new(global_stages: Vec<models::VerificationStage>, patterns: Vec<models::NamePattern>, results: Vec<models::NameVerificationItem>) -> NameVerificationResponse {
         NameVerificationResponse {
             global_stages,
+            message: None,
+            next_retry_at: None,
             patterns,
             results,
+            retry_after_seconds: None,
+            state: None,
+            updated_at: None,
         }
     }
 }
