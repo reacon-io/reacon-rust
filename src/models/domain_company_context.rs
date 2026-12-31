@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DomainCompanyContext {
+    #[serde(rename = "accounts", skip_serializing_if = "Option::is_none")]
+    pub accounts: Option<models::InsightAccounts>,
     #[serde(rename = "company", deserialize_with = "Option::deserialize")]
     pub company: Option<models::DomainCompanyContextCompany>,
     #[serde(rename = "domain")]
@@ -22,6 +24,7 @@ pub struct DomainCompanyContext {
 impl DomainCompanyContext {
     pub fn new(company: Option<models::DomainCompanyContextCompany>, domain: String) -> DomainCompanyContext {
         DomainCompanyContext {
+            accounts: None,
             company,
             domain,
         }
