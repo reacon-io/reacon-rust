@@ -96,7 +96,7 @@ pub async fn get_domain_catch_all(configuration: &configuration::Configuration, 
     resp.json()
 }
 
-/// Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+/// Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
 pub async fn get_domain_company_context(configuration: &configuration::Configuration, params: GetDomainCompanyContextParams) -> Result<models::DomainCompanyContext, Error<GetDomainCompanyContextError>> {
 
     let uri_str = format!("{}/v1/domains/{domain}/company-context", configuration.base_path, domain=crate::apis::urlencode(params.domain));

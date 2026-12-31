@@ -29,6 +29,9 @@ pub struct EmailPageResultsInner {
     pub first_seen: String,
     #[serde(rename = "full_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub full_name: Option<Option<String>>,
+    /// Whether this email is known to have an account on a platform, from the last 30 days. Web insights says where. false: none is known.
+    #[serde(rename = "has_accounts", skip_serializing_if = "Option::is_none")]
+    pub has_accounts: Option<bool>,
     #[serde(rename = "id")]
     pub id: String,
     #[serde(rename = "last_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -73,6 +76,7 @@ impl EmailPageResultsInner {
             first_name: None,
             first_seen,
             full_name: None,
+            has_accounts: None,
             id,
             last_name: None,
             last_seen,

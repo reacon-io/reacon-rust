@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MailPostDeliverabilityMailboxesByMailboxIdPauseRequest {
+    /// Additional server validation applies; this structural schema does not express every contextual or cross-field rule.
     #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
 }
