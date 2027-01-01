@@ -36,6 +36,9 @@ pub struct VerificationResult {
     pub disposable_checked: Option<bool>,
     #[serde(rename = "lastClear", skip_serializing_if = "Option::is_none")]
     pub last_clear: Option<models::LastClearResult>,
+    /// Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.
+    #[serde(rename = "mailboxFull", skip_serializing_if = "Option::is_none")]
+    pub mailbox_full: Option<bool>,
     #[serde(rename = "mxHost", skip_serializing_if = "Option::is_none")]
     pub mx_host: Option<String>,
     #[serde(rename = "resolvedIp", skip_serializing_if = "Option::is_none")]
@@ -59,6 +62,7 @@ impl VerificationResult {
             disposable,
             disposable_checked: None,
             last_clear: None,
+            mailbox_full: None,
             mx_host: None,
             resolved_ip: None,
             score: None,
