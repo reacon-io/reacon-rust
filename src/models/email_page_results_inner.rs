@@ -34,6 +34,9 @@ pub struct EmailPageResultsInner {
     pub has_accounts: Option<bool>,
     #[serde(rename = "id")]
     pub id: String,
+    /// Whether your team has Web insights of this email open: asking for them again takes no credits. It says nothing about other teams.
+    #[serde(rename = "insights_open", skip_serializing_if = "Option::is_none")]
+    pub insights_open: Option<bool>,
     #[serde(rename = "last_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub last_name: Option<Option<String>>,
     #[serde(rename = "last_seen")]
@@ -78,6 +81,7 @@ impl EmailPageResultsInner {
             full_name: None,
             has_accounts: None,
             id,
+            insights_open: None,
             last_name: None,
             last_seen,
             linkedin: None,
